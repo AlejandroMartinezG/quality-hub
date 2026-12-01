@@ -71,6 +71,12 @@ interface ChatMessage {
 export default function CalidadPage() {
     const { user, profile, loading: authLoading } = useAuth()
     const isAdmin = !!profile && (profile.is_admin || profile.role === 'admin')
+    /**
+     * Recursos Humanos entra a consultar la operación de todas las sucursales.
+     * Solo habilita el filtro de sucursal —que acota lo que ya puede ver—, no
+     * los botones de editar y borrar, que siguen siendo exclusivos del admin.
+     */
+    const esDirectorRH = profile?.role?.toLowerCase() === 'director_rh'
     const router = useRouter()
 
     const [records, setRecords] = useState<BitacoraRecord[]>([])
@@ -894,7 +900,7 @@ export default function CalidadPage() {
                             </SelectContent>
                         </Select>
                     </div>
-                    {isAdmin && (
+                    {(isAdmin || esDirectorRH) && (
                         <div className="w-full md:w-56">
                             <Select value={sucursalFilter} onValueChange={setSucursalFilter}>
                                 <SelectTrigger className="h-10">
@@ -1718,19 +1724,28 @@ export default function CalidadPage() {
                         )}
                         <div ref={chatEndRef} />
                     </div>
-                    <div className="flex gap-2 pt-2 border-t">
-                        <Input
-                            placeholder="Escribe un mensaje..."
-                            value={newChatMsg}
-                            onChange={e => setNewChatMsg(e.target.value)}
-                            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage() } }}
-                            className="flex-1 rounded-xl"
-                            disabled={sendingChat || chatLoading}
-                        />
-                        <Button size="icon" onClick={sendChatMessage} disabled={sendingChat || !newChatMsg.trim() || chatLoading} className="rounded-xl bg-blue-600 hover:bg-blue-700">
-                            {sendingChat ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                        </Button>
-                    </div>
+                    {/* Recursos Humanos consulta el módulo pero no participa en
+                        él: se le oculta el compositor en vez de dejar un campo
+                        que la base rechazaría al enviar. */}
+                    {esDirectorRH ? (
+                        <p className="pt-2 border-t text-xs text-muted-foreground">
+                            Tu rol permite consultar la conversación, no escribir en ella.
+                        </p>
+                    ) : (
+                        <div className="flex gap-2 pt-2 border-t">
+                            <Input
+                                placeholder="Escribe un mensaje..."
+                                value={newChatMsg}
+                                onChange={e => setNewChatMsg(e.target.value)}
+                                onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage() } }}
+                                className="flex-1 rounded-xl"
+                                disabled={sendingChat || chatLoading}
+                            />
+                            <Button size="icon" onClick={sendChatMessage} disabled={sendingChat || !newChatMsg.trim() || chatLoading} className="rounded-xl bg-blue-600 hover:bg-blue-700">
+                                {sendingChat ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                            </Button>
+                        </div>
+                    )}
                 </DialogContent>
             </Dialog>
         </div>

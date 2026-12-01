@@ -50,10 +50,11 @@ const ALIAS_DE_ROL: Record<string, string> = {
     // comportamiento anterior sin tocar nada más.
     gerente_sucursal: 'gerente_calidad',
     gerente: 'gerente_calidad',
-    // Recursos Humanos observa la operación con el mismo alcance que el
-    // director de operaciones: lectura global, sin capturar en la Bitácora ni
-    // entrar a Control Calidad.
-    director_rh: 'director_operaciones',
+    // `director_rh` estuvo aquí heredando de `director_operaciones`, pero dejó
+    // de alcanzar: Recursos Humanos sí entra a Control Calidad y el director de
+    // operaciones no. Mientras el alias estuviera puesto, ninguna comprobación
+    // podía distinguirlos, así que el rol se declara explícitamente en cada
+    // lista de permisos.
 }
 
 interface AuthContextType {

@@ -24,7 +24,7 @@ const SPYReportPage = dynamic(() => import("../spy/SPYReportPage"), {
 
 const ALLOWED_ROLES = [
     'admin', 'gerente_calidad', 'coordinador',
-    'director_operaciones', 'director_compras',
+    'director_operaciones', 'director_compras', 'director_rh',
     'preparador', 'gerente_sucursal', 'gerente',
 ]
 

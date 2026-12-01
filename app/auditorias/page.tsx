@@ -23,7 +23,7 @@ const AuditoriasPanel = dynamic(() => import("./components/AuditoriasPanel"), {
 // Verificación de la confiabilidad del operador: no se expone a preparadores.
 const ALLOWED_ROLES = [
     'admin', 'gerente_calidad', 'coordinador',
-    'director_operaciones', 'director_compras',
+    'director_operaciones', 'director_compras', 'director_rh',
     'gerente_sucursal', 'gerente',
 ]
 

@@ -22,14 +22,14 @@ export default function HomePage() {
     const role = profile?.role?.toLowerCase() || ''
 
     // Bitácora and Calidad Visibility Rules
-    const forbiddenBitacora = ['gerente_sucursal', 'gerente', 'director_operaciones', 'mostrador', 'cajera', 'vendedor', 'director_compras']
+    const forbiddenBitacora = ['gerente_sucursal', 'gerente', 'director_operaciones', 'director_rh', 'mostrador', 'cajera', 'vendedor', 'director_compras']
     const showBitacora = !forbiddenBitacora.includes(role)
     const forbiddenCalidad = ['mostrador', 'cajera', 'vendedor', 'director_compras']
     const showCalidad = !forbiddenCalidad.includes(role)
 
-    const showAnalisis = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(role)
-    const showAuditorias = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(role)
-    const showFTQFY = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'preparador', 'gerente_sucursal', 'gerente'].includes(role)
+    const showAnalisis = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(role)
+    const showAuditorias = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(role)
+    const showFTQFY = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'preparador', 'gerente_sucursal', 'gerente'].includes(role)
 
     return (
         <div className="space-y-8 pb-12">

@@ -220,7 +220,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         {!isSidebarCollapsed && <h3 className="px-4 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Producción</h3>}
 
                         {/* Bitácora: Hide for administrative/sales roles */}
-                        {!['gerente_sucursal', 'gerente', 'director_operaciones', 'mostrador', 'cajera', 'vendedor', 'director_compras'].includes(profile?.role?.toLowerCase() || '') && (
+                        {!['gerente_sucursal', 'gerente', 'director_operaciones', 'director_rh', 'mostrador', 'cajera', 'vendedor', 'director_compras'].includes(profile?.role?.toLowerCase() || '') && (
                             <NavItem href="/bitacora" icon={ClipboardList} label="Bitácora de Producción" />
                         )}
 
@@ -232,22 +232,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         {/* Análisis de Operación: roles gerenciales/admin. El gerente de
                             sucursal entra, pero la pantalla le acota los datos a su
                             sucursal y le oculta el filtro de sucursales. */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <NavItem href="/reportes" icon={BarChart3} label="Análisis de Operación" exact />
                         )}
 
                         {/* Control de Calidad FTQ/FY: todos los que producen o supervisan */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'preparador', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'preparador', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <NavItem href="/reportes/fy" icon={Activity} label="Control de Calidad (FTQ/FY)" />
                         )}
 
                         {/* Auditorías presenciales: verificación de Calidad, sin preparadores */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <NavItem href="/auditorias" icon={ShieldCheck} label="Auditorías Presenciales" />
                         )}
 
                         {/* Rezago de Captura: métrica de supervisión, sin preparadores */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <NavItem href="/reportes/rezago" icon={Clock} label="Rezago de Captura" />
                         )}
                     </div>
@@ -340,7 +340,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
                         {/* Producción Mobile Section */}
                         {/* Bitácora en Mobile */}
-                        {!['gerente_sucursal', 'gerente', 'director_operaciones', 'mostrador', 'cajera', 'vendedor', 'director_compras'].includes(profile?.role?.toLowerCase() || '') && (
+                        {!['gerente_sucursal', 'gerente', 'director_operaciones', 'director_rh', 'mostrador', 'cajera', 'vendedor', 'director_compras'].includes(profile?.role?.toLowerCase() || '') && (
                             <MobileNavItem href="/bitacora" icon={ClipboardList} label="Bitácora de Producción" />
                         )}
 
@@ -350,22 +350,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         )}
 
                         {/* Análisis de Operación en Mobile */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <MobileNavItem href="/reportes" icon={BarChart3} label="Análisis de Operación" exact />
                         )}
 
                         {/* Control de Calidad FTQ/FY en Mobile */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'preparador', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'preparador', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <MobileNavItem href="/reportes/fy" icon={Activity} label="Control de Calidad (FTQ/FY)" />
                         )}
 
                         {/* Auditorías Presenciales en Mobile */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <MobileNavItem href="/auditorias" icon={ShieldCheck} label="Auditorías Presenciales" />
                         )}
 
                         {/* Rezago de Captura en Mobile */}
-                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
+                        {['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_compras', 'director_rh', 'gerente_sucursal', 'gerente'].includes(profile?.role?.toLowerCase() || '') && (
                             <MobileNavItem href="/reportes/rezago" icon={Clock} label="Rezago de Captura" />
                         )}
 

@@ -104,7 +104,7 @@ export function NCRManager() {
         // Handle both role (new) and rol (legacy) for compatibility
         const profileAny = profile as any;
         const userRole = (profileAny?.role || profileAny?.rol || '').toLowerCase();
-        const isGlobalRole = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones'].includes(userRole);
+        const isGlobalRole = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_rh'].includes(userRole);
 
         if (isGlobalRole) {
             fetchFilterOptions()
@@ -189,7 +189,7 @@ export function NCRManager() {
                 // Enforce sucursal filter
                 const profileAny = profile as any;
                 const userRole = (profileAny?.role || profileAny?.rol || '').toLowerCase();
-                const isGlobalRole = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones'].includes(userRole);
+                const isGlobalRole = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_rh'].includes(userRole);
                 const isManager = ['gerente_sucursal', 'gerente', 'sucursal'].includes(userRole);
 
                 if (isManager && profileAny?.sucursal && profileAny.sucursal.trim() !== '') {
@@ -241,7 +241,7 @@ export function NCRManager() {
 
             // Security: Enforce branch lock for managers (dual role check)
             const userRole = (profileAny?.role || profileAny?.rol || '').toLowerCase();
-            const isGlobalRole = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones'].includes(userRole);
+            const isGlobalRole = ['admin', 'gerente_calidad', 'coordinador', 'director_operaciones', 'director_rh'].includes(userRole);
             const isManager = ['gerente_sucursal', 'gerente', 'sucursal'].includes(userRole);
 
             if (isManager && profileAny?.sucursal && typeof profileAny.sucursal === 'string' && profileAny.sucursal.trim() !== '') {
@@ -781,7 +781,7 @@ export function NCRManager() {
                         {/* Admin/Manager Filters: Sucursal & Producto */}
                         {(() => {
                             const role = profile?.role?.toLowerCase();
-                            const showSucursalFilter = role === 'admin' || role === 'gerente_calidad' || role === 'coordinador';
+                            const showSucursalFilter = role === 'admin' || role === 'gerente_calidad' || role === 'coordinador' || role === 'director_rh';
                             const showProductFilter = showSucursalFilter || role === 'gerente_sucursal' || role === 'gerente';
 
                             if (!showProductFilter) return null;

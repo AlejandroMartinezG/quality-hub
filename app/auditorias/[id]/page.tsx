@@ -20,7 +20,7 @@ const HojaAuditoria = dynamic(() => import("../components/HojaAuditoria"), {
 
 const ALLOWED_ROLES = [
     'admin', 'gerente_calidad', 'coordinador',
-    'director_operaciones', 'director_compras',
+    'director_operaciones', 'director_compras', 'director_rh',
     'gerente_sucursal', 'gerente',
 ]
 const ROLES_AUDITORES = ['admin', 'gerente_calidad', 'coordinador']
