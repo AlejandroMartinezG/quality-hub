@@ -13,6 +13,7 @@ const ROLE_LABELS: Record<string, string> = {
     gerente_sucursal: 'Gerente de Sucursal',
     gerente: 'Gerente',
     director_operaciones: 'Director de Operaciones',
+    director_rh: 'Director de Recursos Humanos',
     director_compras: 'Director de Compras',
     mostrador: 'Mostrador',
     cajera: 'Cajera',

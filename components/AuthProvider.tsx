@@ -50,6 +50,10 @@ const ALIAS_DE_ROL: Record<string, string> = {
     // comportamiento anterior sin tocar nada más.
     gerente_sucursal: 'gerente_calidad',
     gerente: 'gerente_calidad',
+    // Recursos Humanos observa la operación con el mismo alcance que el
+    // director de operaciones: lectura global, sin capturar en la Bitácora ni
+    // entrar a Control Calidad.
+    director_rh: 'director_operaciones',
 }
 
 interface AuthContextType {

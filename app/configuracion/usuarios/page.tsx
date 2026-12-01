@@ -77,6 +77,7 @@ const FALLBACK_ROLES: UserRole[] = [
     { role_key: 'finanzas', role_name: 'Finanzas', description: 'Mismos permisos que Gerente de Calidad' },
     { role_key: 'coordinador', role_name: 'Coordinador', description: 'Coordinación de sucursales' },
     { role_key: 'gerente_sucursal', role_name: 'Gerente de Sucursal', description: 'Gestión de una sucursal' },
+    { role_key: 'director_rh', role_name: 'Director de Recursos Humanos', description: 'Mismos permisos que Director de Operaciones' },
     { role_key: 'preparador', role_name: 'Preparador', description: 'Registro de producción y calidad' },
     { role_key: 'supervisor', role_name: 'Supervisor', description: 'Supervisión de producción' },
 ]
