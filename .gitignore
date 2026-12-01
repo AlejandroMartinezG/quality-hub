@@ -59,6 +59,8 @@ plantilla_produccion_manual.xlsx
 insert_produccion_manual.sql
 REPORTE DE PRODUCCION *.xlsx
 insert_reporte_produccion.sql
+PLANTILLA_BITACORA_PRODUCCION_CALIDAD*.xlsx
+insert_actopan_bitacora.sql
 
 # Archivos temporales de Excel
 ~$*
