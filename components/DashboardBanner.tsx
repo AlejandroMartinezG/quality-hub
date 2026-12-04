@@ -30,7 +30,7 @@ export function DashboardBanner() {
         },
         {
             id: 3,
-            image: "/banners/slide_8.png",
+            image: "/banners/slide_8.webp",
             alt: "Nueva fragancia CH-EMY-26 para suavizante: mantener identificada y almacenada, sin usarla en producción hasta recibir instrucciones",
         },
         {
